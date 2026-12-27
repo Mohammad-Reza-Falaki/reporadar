@@ -18,15 +18,14 @@ Discover and track trending open-source repositories. A small front-end project 
 
 ## Tech stack
 
-| Area        | Technology                                              |
-| ----------- | ------------------------------------------------------- |
-| Framework   | Next.js 16 (App Router, Turbopack), React 19            |
-| Language    | TypeScript (strict mode)                                |
-| Styling     | Tailwind CSS v4                                         |
-| Server data | Server Components with `fetch` caching and revalidation |
-| Client data | TanStack Query                                          |
-| Quality     | ESLint (flat config), `tsc --noEmit`                    |
-| Hosting     | Vercel                                                  |
+| Area      | Technology                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------- |
+| Framework | Next.js 16 (App Router, Turbopack), React 19                                                |
+| Language  | TypeScript (strict mode)                                                                    |
+| Styling   | Tailwind CSS v4                                                                             |
+| Data      | Static shell with revalidation, cached API routes, client-side fetching with TanStack Query |
+| Quality   | ESLint (flat config), `tsc --noEmit`                                                        |
+| Hosting   | Vercel                                                                                      |
 
 ## Getting started
 
@@ -82,7 +81,8 @@ lib/
 ## Design decisions
 
 - **Server Components by default.** Only interactive parts (search controls, favorite button, theme toggle, favorites page) are Client Components, which keeps the JavaScript sent to the browser small.
-- **URL as the source of truth for search.** The server reads `searchParams` directly, so results are rendered on the server and links are shareable.
+- **Static shell, client-side results.** The home page is prerendered and served from the CDN. Results load in the browser from a cached `/api/search` route, so traffic spikes and crawlers cause very little server work.
+- **URL as the source of truth for search.** Filters live in the query string, so views are shareable and the Back button works.
 - **One data layer.** `lib/github.ts` is `server-only`, so the token cannot leak into client code. It adds typed responses, friendly rate-limit errors and per-endpoint cache times.
 - **Parallel requests.** The detail page loads the repository, languages and contributors with `Promise.all`, and treats the optional ones as non-fatal.
 - **`useSyncExternalStore` for favorites.** This avoids hydration mismatches with `localStorage` and keeps every heart button in sync.

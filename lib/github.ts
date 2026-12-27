@@ -1,29 +1,10 @@
 import "server-only";
+import type { Contributor, Repo, SearchResult, Sort } from "./types";
+import { PER_PAGE } from "./types";
+
+export type { Contributor, Repo, SearchResult } from "./types";
 
 const API = "https://api.github.com";
-
-export type Repo = {
-  id: number;
-  name: string;
-  full_name: string;
-  html_url: string;
-  description: string | null;
-  stargazers_count: number;
-  forks_count: number;
-  open_issues_count: number;
-  language: string | null;
-  topics: string[];
-  license: { spdx_id: string } | null;
-  pushed_at: string;
-  created_at: string;
-  owner: { login: string; avatar_url: string };
-  homepage: string | null;
-  watchers_count: number;
-};
-
-export type Contributor = { login: string; avatar_url: string; html_url: string; contributions: number };
-
-export type SearchResult = { total_count: number; items: Repo[] };
 
 export class GitHubError extends Error {
   constructor(
@@ -63,11 +44,9 @@ async function gh<T>(path: string, revalidate = 300): Promise<T> {
 export type SearchParams = {
   q?: string;
   language?: string;
-  sort?: "stars" | "forks" | "updated";
+  sort?: Sort;
   page?: number;
 };
-
-export const PER_PAGE = 12;
 
 export function searchRepos({ q, language, sort = "stars", page = 1 }: SearchParams) {
   const parts = [q?.trim() || "stars:>1000", language && `language:"${language}"`].filter(Boolean);

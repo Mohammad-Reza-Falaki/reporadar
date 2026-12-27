@@ -5,9 +5,16 @@ import { notFound } from "next/navigation";
 import { FavoriteButton } from "@/components/favorite-button";
 import { LanguageBar } from "@/components/language-bar";
 import { GitHubError, getContributors, getLanguages, getRepo } from "@/lib/github";
-import { formatNumber, timeAgo } from "@/lib/utils";
+import { avatarUrl, formatNumber, timeAgo } from "@/lib/utils";
 
 type Props = { params: Promise<{ owner: string; name: string }> };
+
+// Render each repo page on first visit, then serve it from the CDN cache for an hour.
+// Returning no params keeps the build fast and independent of the GitHub API.
+export const revalidate = 3600;
+export function generateStaticParams() {
+  return [];
+}
 
 async function loadRepo(owner: string, name: string) {
   try {
@@ -48,7 +55,7 @@ export default async function RepoPage({ params }: Props) {
 
       <header className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <Image src={repo.owner.avatar_url} alt="" width={56} height={56} className="rounded-full" />
+          <Image src={avatarUrl(repo.owner.avatar_url, 56)} alt="" width={56} height={56} unoptimized className="rounded-full" />
           <div>
             <h1 className="text-2xl font-bold tracking-tight">{repo.full_name}</h1>
             <p className="mt-1 text-zinc-600 dark:text-zinc-400">{repo.description}</p>
@@ -92,7 +99,7 @@ export default async function RepoPage({ params }: Props) {
             {contributors.map((c) => (
               <li key={c.login}>
                 <a href={c.html_url} target="_blank" rel="noreferrer" title={`${c.login} · ${c.contributions} commits`}>
-                  <Image src={c.avatar_url} alt={c.login} width={40} height={40} className="rounded-full ring-2 ring-transparent hover:ring-brand-500" />
+                  <Image src={avatarUrl(c.avatar_url, 40)} alt={c.login} width={40} height={40} unoptimized className="rounded-full ring-2 ring-transparent hover:ring-brand-500" />
                 </a>
               </li>
             ))}

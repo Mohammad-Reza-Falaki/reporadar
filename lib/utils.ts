@@ -27,3 +27,14 @@ export function languageColor(language: string): string {
 
 export const cn = (...classes: (string | false | null | undefined)[]) =>
   classes.filter(Boolean).join(" ");
+
+/**
+ * GitHub avatars are already small and served from GitHub's CDN, so we skip
+ * Vercel image optimisation (it is metered) and just ask GitHub for the size we need.
+ * `px` is the displayed size; we request 2x for sharp rendering on retina screens.
+ */
+export function avatarUrl(url: string, px: number): string {
+  const u = new URL(url);
+  u.searchParams.set("s", String(px * 2));
+  return u.toString();
+}

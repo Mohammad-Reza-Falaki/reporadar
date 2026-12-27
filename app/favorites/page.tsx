@@ -5,8 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { FavoriteButton } from "@/components/favorite-button";
 import { useFavorites } from "@/lib/favorites";
-import type { Repo } from "@/lib/github";
-import { formatNumber } from "@/lib/utils";
+import type { Repo } from "@/lib/types";
+import { avatarUrl, formatNumber } from "@/lib/utils";
 
 async function fetchRepo(fullName: string): Promise<Repo> {
   const res = await fetch(`/api/repos/${fullName}`);
@@ -35,7 +35,7 @@ export default function FavoritesPage() {
             return (
               <li key={name} className="flex items-center gap-4 p-4">
                 {data ? (
-                  <Image src={data.owner.avatar_url} alt="" width={36} height={36} className="rounded-full" />
+                  <Image src={avatarUrl(data.owner.avatar_url, 36)} alt="" width={36} height={36} unoptimized className="rounded-full" />
                 ) : (
                   <div className="size-9 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800" />
                 )}

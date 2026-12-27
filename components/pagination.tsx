@@ -14,7 +14,7 @@ export function Pagination({ page, totalPages, searchParams }: Props) {
   return (
     <nav className="mt-8 flex items-center justify-center gap-3" aria-label="Pagination">
       {page > 1 ? (
-        <Link href={href(page - 1)} className={`${base} hover:bg-zinc-100 dark:hover:bg-zinc-800`}>
+        <Link href={href(page - 1)} rel="nofollow" className={`${base} hover:bg-zinc-100 dark:hover:bg-zinc-800`}>
           ← Previous
         </Link>
       ) : (
@@ -24,7 +24,7 @@ export function Pagination({ page, totalPages, searchParams }: Props) {
         Page {page} of {totalPages}
       </span>
       {page < totalPages ? (
-        <Link href={href(page + 1)} className={`${base} hover:bg-zinc-100 dark:hover:bg-zinc-800`}>
+        <Link href={href(page + 1)} rel="nofollow" className={`${base} hover:bg-zinc-100 dark:hover:bg-zinc-800`}>
           Next →
         </Link>
       ) : (

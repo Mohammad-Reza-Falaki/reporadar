@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Repo } from "@/lib/github";
-import { formatNumber, languageColor, timeAgo } from "@/lib/utils";
+import type { Repo } from "@/lib/types";
+import { avatarUrl, formatNumber, languageColor, timeAgo } from "@/lib/utils";
 import { FavoriteButton } from "./favorite-button";
 
 export function RepoCard({ repo }: { repo: Repo }) {
@@ -10,10 +10,11 @@ export function RepoCard({ repo }: { repo: Repo }) {
       <div className="flex items-start justify-between gap-2">
         <Link href={`/repo/${repo.owner.login}/${repo.name}`} className="flex min-w-0 items-center gap-3">
           <Image
-            src={repo.owner.avatar_url}
+            src={avatarUrl(repo.owner.avatar_url, 36)}
             alt=""
             width={36}
             height={36}
+            unoptimized
             className="rounded-full"
           />
           <div className="min-w-0">
@@ -39,7 +40,9 @@ export function RepoCard({ repo }: { repo: Repo }) {
         )}
         <span>★ {formatNumber(repo.stargazers_count)}</span>
         <span>⑂ {formatNumber(repo.forks_count)}</span>
-        <span className="ml-auto">Updated {timeAgo(repo.pushed_at)}</span>
+        <span className="ml-auto" suppressHydrationWarning>
+          Updated {timeAgo(repo.pushed_at)}
+        </span>
       </div>
     </article>
   );
